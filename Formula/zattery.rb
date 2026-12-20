@@ -3,7 +3,7 @@ class Zattery < Formula
   homepage "https://github.com/zontan-lang/zattery"
   url "https://github.com/zontan-lang/zattery/releases/download/v0.2.0/zattery-0.2.0-macos-arm64.tar.gz"
   sha256 "33e32fb84e13b82b4328ad0932925a068fa4a234977c3721e4562201cc883a49"
-  license "Apache-2.0 WITH LLVM-exception"
+  license "Apache-2.0" => { with: "LLVM-exception" }
 
   depends_on arch: :arm64
   depends_on :macos
