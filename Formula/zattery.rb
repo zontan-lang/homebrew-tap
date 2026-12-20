@@ -1,15 +1,15 @@
 class Zattery < Formula
   desc "Charge limiter for Apple silicon MacBooks, written in Zontan"
   homepage "https://github.com/zontan-lang/zattery"
-  url "https://github.com/zontan-lang/zattery/releases/download/v0.1.0/zattery-0.1.0-macos-arm64.tar.gz"
-  sha256 "754c57ceee66236a531b823c1e052940759ba8c545667b3d34c22406edb87eba"
+  url "https://github.com/zontan-lang/zattery/releases/download/v0.2.0/zattery-0.2.0-macos-arm64.tar.gz"
+  sha256 "33e32fb84e13b82b4328ad0932925a068fa4a234977c3721e4562201cc883a49"
   license "Apache-2.0 WITH LLVM-exception"
 
   depends_on arch: :arm64
   depends_on :macos
 
   def install
-    bin.install "zattery", "zattery-helper", "zattery-setup"
+    bin.install "zattery", "zattery-helper", "zattery-menu", "zattery-setup"
   end
 
   def caveats
@@ -17,6 +17,10 @@ class Zattery < Formula
       The helper runs as root, so it is installed by a second step:
         sudo zattery-setup install
       Run it again after each `brew upgrade zattery`.
+
+      The menu bar item does not start at login. Start it from your own account, after each login:
+        nohup "$(brew --prefix)/bin/zattery-menu" >/dev/null 2>&1 &
+      `zattery full` brings the band back only while the menu runs.
 
       To remove Zattery, keep this order, so no band stays in the firmware:
         sudo zattery-setup remove
